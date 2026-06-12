@@ -1,0 +1,8 @@
+{
+    "max_trans_x": 0.3,
+    "max_trans_y": 0.3,
+    "max_trans_z": 0.3,
+    "max_rot_roll": 15.0,
+    "max_rot_pitch": 15.0,
+    "max_rot_yaw": 15.0
+}

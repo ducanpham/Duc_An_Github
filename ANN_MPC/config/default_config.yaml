@@ -1,0 +1,69 @@
+# ============================================================
+# ANN-MPC Motion Cueing Algorithm — Default Configuration
+# ============================================================
+
+data:
+  csv_path: "data/sample_training.csv"
+  train_ratio: 0.7
+  val_ratio: 0.15
+  test_ratio: 0.15
+  noise_std: 0.01          # Gaussian noise σ for state augmentation
+  normalize: true           # Z-score normalization
+  sequence_length: 1        # Number of timesteps per sample (1 = single-step)
+
+model:
+  input_dim_xD: 6           # x_D_t dimensions (ax, ay, az, wx, wy, wz)
+  input_dim_xS: 6           # x_S_t dimensions (px, py, pz, vx, vy, vz)
+  output_dim_xS_next: 6     # x_S_next_pred dimensions
+  output_dim_uS: 3          # u_S_pred dimensions (ax, ay, az)
+  hidden_size: 128
+  num_hidden_layers: 3
+  activation: "tanh"
+  dropout: 0.0
+  prediction_horizon: 1     # N-step prediction horizon (default: 1)
+
+training:
+  epochs: 200
+  batch_size: 64
+  learning_rate: 0.001
+  weight_decay: 1.0e-5
+  optimizer: "adam"
+  scheduler: "cosine"       # Learning rate scheduler: cosine, step, none
+  alpha_weight: 0.1         # Inconsistency penalty weight α
+  dt: 0.01                  # Sampling period (seconds)
+  early_stopping_patience: 20
+  checkpoint_dir: "checkpoints"
+  seed: 42
+
+cost_function:
+  type: "inconsistency"     # Options: mse, inconsistency, weighted_mse, latex
+  latex: ""                 # User-provided LaTeX formula (when type=latex)
+  component_weights:
+    state_prediction: 1.0
+    control_prediction: 1.0
+    physics_consistency: 0.1
+
+evaluation:
+  perception_threshold:      # Reid & Nahon standard thresholds
+    x: 0.17                  # m/s² (surge/longitudinal)
+    y: 0.17                  # m/s² (sway/lateral)
+    z: 0.28                  # m/s² (heave/vertical)
+  tilt_rate_threshold: 3.0   # °/s — max tilt coordination rate
+  false_cue_weight: "uniform"  # Weight function w(t): uniform, linear, exponential
+
+export:
+  onnx: false                # Export trained model to ONNX for C++ inference
+  onnx_path: "exports/ann_mpc_model.onnx"
+
+plotting:
+  style: "seaborn-v0_8-whitegrid"
+  figsize: [14, 10]
+  dpi: 150
+  save_format: "png"
+  output_dir: "results/plots"
+  colors:
+    vehicle_ref: "#2196F3"     # Blue
+    cw_mca: "#4CAF50"          # Green
+    mpc_oc_mca: "#FF9800"      # Orange
+    ann_mpc: "#F44336"         # Red
+    threshold: "#E91E63"       # Pink-red dashed

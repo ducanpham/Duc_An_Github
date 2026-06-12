@@ -1,0 +1,12 @@
+{
+    "map": "Town04",
+    "start_index": "9",
+    "waypoints": "320, 155, 226, 114, 273, 301, 332",
+    "speed": "90.0",
+    "algorithm": "A* (Ch\u00ednh x\u00e1c tuy\u1ec7t \u0111\u1ed1i - 1 Tuy\u1ebfn)",
+    "mode": "Ch\u1ebf \u0111\u1ed9 3D (\u0110\u1ea7y \u0111\u1ee7 Camera th\u1ef1c t\u1ebf)",
+    "profile": "Ramp (T\u0103ng/gi\u1ea3m t\u1ed1c m\u01b0\u1ee3t m\u00e0)",
+    "video": "Kh\u00f4ng ghi h\u00ecnh Video",
+    "camera": "G\u00f3c nh\u00ecn th\u1ee9 Ba (To\u00e0n c\u1ea3nh sau xe)",
+    "traffic": "B\u1ecf qua \u0110\u00e8n Giao Th\u00f4ng"
+}
