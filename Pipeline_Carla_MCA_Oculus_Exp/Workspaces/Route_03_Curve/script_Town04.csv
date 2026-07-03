@@ -1,0 +1,13 @@
+﻿Field,Value
+Town,Town04
+Start,345
+Stop,221
+Waypoints,"155, 221"
+Tốc độ,60.0 km/h
+Hành vi lái xe,S-Curve (Smooth)
+Thời tiết,ClearNoon
+Xử lý đèn giao thông,Không
+Thời gian,67.1 giây
+Quãng đường,1118.9 m
+Tần số cắt,0.8
+Mô tả kịch bản,"Xe xuất phát tại điểm 345, sau đó di chuyển: từ điểm 345 đến 155 với tốc độ 40.0 km/h, từ điểm 155 đến 221 với tốc độ 60.0 km/h, và cuối cùng giảm tốc về 0 tại điểm 221."
